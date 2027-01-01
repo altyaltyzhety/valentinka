@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Валентинка ❤️</title>
+<style>
+  :root { --bg: linear-gradient(135deg, #ff758c, #ff7eb3, #fecfef); --acc: #ff4d6d; --acc2: #ff758f; --txt: #c9184a; }
+  body.t-red { --bg: linear-gradient(135deg, #800f2f, #c9184a, #ff4d6d); --acc: #a4133c; --acc2: #ff4d6d; --txt: #800f2f; }
+  body.t-dark { --bg: linear-gradient(135deg, #1a0b2e, #431259, #89216b); --acc: #e01e5a; --acc2: #ff5d8f; --txt: #9d0208; }
+  * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: var(--bg); font-family: -apple-system, sans-serif; overflow-x: hidden; text-align: center; padding: 15px; }
+  .card { background: rgba(255,255,255,0.95); padding: 24px 18px; border-radius: 26px; box-shadow: 0 18px 45px rgba(0,0,0,0.25); max-width: 360px; width: 100%; z-index: 10; animation: pop 0.4s ease; }
+  @keyframes pop { 0% { transform: scale(0.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  .creator, .step { display: none; }
+  .creator { text-align: left; }
+  .step.active { display: block; }
+  .pbar { position: fixed; top: 14px; display: flex; gap: 6px; z-index: 30; }
+  .dot { width: 26px; height: 5px; border-radius: 4px; background: rgba(255,255,255,0.35); }
+  .dot.active { background: #fff; }
+  #step1 { background: transparent; box-shadow: none; cursor: pointer; }
+  .env { width: 220px; height: 150px; background: var(--acc); border-radius: 10px 10px 18px 18px; position: relative; margin: 0 auto 18px; box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
+  .env::before { content: ''; position: absolute; top: 0; left: 0; border-left: 110px solid transparent; border-right: 110px solid transparent; border-top: 85px solid var(--acc2); }
+  .env-seal { position: absolute; top: 55px; left: 50%; transform: translateX(-50%); font-size: 44px; animation: beat 1s infinite; }
+  .hint { color: #fff; font-size: 19px; font-weight: bold; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+  .av { width: 120px; height: 120px; margin: 0 auto 12px; border-radius: 50%; background: #fff0f3; border: 4px solid var(--acc); display: flex; align-items: center; justify-content: center; font-size: 56px; overflow: hidden; }
+  .av img { width: 100%; height: 100%; object-fit: cover; }
+  h1 { color: var(--txt); font-size: 21px; margin: 8px 0 10px; text-align: center; }
+  p { color: #444; font-size: 15px; line-height: 1.5; margin: 0 0 15px; }
+  label { display: block; font-size: 12px; font-weight: bold; color: var(--txt); margin: 10px 0 4px; }
+  input[type="text"], textarea, select { width: 100%; padding: 10px; border: 2px solid #ffd6e0; border-radius: 12px; font-size: 14px; font-family: inherit; user-select: text; }
+  textarea { height: 65px; resize: none; }
+  .f-lbl { display: block; text-align: center; background: #fff0f3; color: var(--txt); padding: 10px; border-radius: 12px; border: 2px dashed #ffb3c1; font-size: 13px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+  .reason { background: #fff0f3; padding: 10px; border-radius: 12px; margin-bottom: 8px; color: var(--txt); font-weight: 600; font-size: 14px; }
+  .mbox { width: 100%; height: 20px; background: #ffe5ec; border-radius: 15px; overflow: hidden; margin: 12px 0; border: 2px solid #ffb3c1; }
+  .mfill { height: 100%; width: 0%; background: var(--acc); transition: width 0.2s; }
+  .btn { padding: 12px 20px; font-size: 15px; border: none; border-radius: 30px; cursor: pointer; font-weight: bold; background: linear-gradient(45deg, var(--acc), var(--acc2)); color: #fff; width: 100%; margin-top: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+  .btn-sm { width: auto; padding: 10px 24px; }
+  .btn-copy { background: #2b9348; font-size: 16px; }
+  .btn-share { background: #0077b6; }
+  .btn-ghost { position: fixed; bottom: 14px; background: rgba(255,255,255,0.92); color: var(--txt); font-size: 13px; padding: 9px 18px; width: auto; z-index: 40; }
+  .btns { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 55px; }
+  #noBtn { background: #adb5bd; box-shadow: none; position: relative; }
+  @keyframes beat { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.22); } }
+  .part, .burst { position: fixed; pointer-events: none; }
+  .part { animation: up linear forwards; }
+  @keyframes up { 0% { transform: translateY(105vh); opacity: 1; } 100% { transform: translateY(-10vh); opacity: 0; } }
+  .burst { font-size: 26px; animation: exp 1.3s ease-out forwards; z-index: 50; }
+  @keyframes exp { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx),var(--ty)) scale(0.3); opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="pbar" id="pbar">
+  <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+</div>
+<div class="card creator" id="creator">
+  <h1>Сделать для другого 💌</h1>
+  <label>Имя получателя:</label>
+  <input type="text" id="inName" placeholder="Например: Алина или Тимур">
+  <label>Цвет оформления:</label>
+  <select id="inTheme" onchange="document.body.className=this.value">
+    <option value="">Нежный розовый 🌸</option>
+    <option value="t-red">Страстный красный ❤️</option>
+    <option value="t-dark">Ночной неон 💜</option>
+  </select>
+  <label>Значок или фото из галереи:</label>
+  <select id="inEmoji">
+    <option value="🥰">Смайл с сердечками 🥰</option>
+    <option value="🧸">Мишка 🧸</option>
+    <option value="🐱">Котик 🐱</option>
+    <option value="🌹">Роза 🌹</option>
+    <option value="👑">Корона 👑</option>
+  </select>
+  <label class="f-lbl" for="inFile" id="fTxt">📸 Выбрать фото с телефона (необязательно)</label>
+  <input type="file" id="inFile" accept="image/*" style="display:none;" onchange="loadPhoto(this)">
+  <label>Твоё признание:</label>
+  <textarea id="inMsg">Среди миллионов людей мой взгляд всегда ищет только тебя. Спасибо, что ты есть!</textarea>
+  <button class="btn" onclick="buildLink()">Готово! Создать ссылку ✨</button>
+  <div id="resBox" style="display:none; margin-top:12px;">
+    <button class="btn btn-copy" id="copyBtn" onclick="copyOneClick()">Скопировать ссылку 📋</button>
+    <button class="btn btn-share" onclick="shareLink()">Поделиться сразу 📤</button>
+    <button class="btn" style="background:#ffe5ec; color:var(--txt);" onclick="location.href=generatedUrl">Посмотреть открытку 👀</button>
+  </div>
+</div>
+<div class="card step active" id="step1" onclick="go(2)">
+  <div class="env"><div class="env-seal">💌</div></div>
+  <div class="hint" id="tEnv">Этап 1/7: Нажми на конверт ✨</div>
+</div>
+<div class="card step" id="step2">
+  <div class="av" id="av1">🥰</div>
+  <h1 id="tHello">Привет, моё чудо! ❤️</h1>
+  <p>Этот маленький сайт создан специально для тебя...</p>
+  <button class="btn btn-sm" onclick="go(3)">Дальше (2/7) ➔</button>
+</div>
+<div class="card step" id="step3">
+  <h1>3 причины, почему ты супер ✨</h1>
+  <div class="reason">1. Твоя улыбка делает день ярче ☀️</div>
+  <div class="reason">2. С тобой легко и тепло на душе 💕</div>
+  <div class="reason">3. Ты — самый особенный человек 🌟</div>
+  <button class="btn btn-sm" onclick="go(4)">Дальше (3/7) ➔</button>
+</div>
+<div class="card step" id="step4">
+  <h1>Измеритель симпатии 💖</h1>
+  <p>Нажимай на сердце, чтобы зарядить его на 100%!</p>
+  <div style="font-size:56px; cursor:pointer;" onclick="charge()">❤️</div>
+  <div class="mbox"><div class="mfill" id="mFill"></div></div>
+  <p id="mTxt" style="font-weight:bold; color:var(--txt);">Заряд: 0% (Этап 4/7)</p>
+</div>
+<div class="card step" id="step5">
+  <div style="font-size:54px;">🌹</div>
+  <h1>От всего сердца...</h1>
+  <p id="tMsg">Среди миллионов людей мой взгляд всегда ищет только тебя. Спасибо, что ты есть!</p>
+  <button class="btn btn-sm" onclick="go(6)">Дальше (5/7) ➔</button>
+</div>
+<div class="card step" id="step6">
+  <div style="font-size:54px;">💘</div>
+  <h1 id="tQuest">Будешь моей валентинкой?</h1>
+  <p>Выбирай сердцем (кнопка «Нет» не работает 😜)</p>
+  <div class="btns">
+    <button class="btn btn-sm" id="yesBtn" onclick="win()">Да! 💖</button>
+    <button class="btn btn-sm" id="noBtn" onmouseover="dodge()" ontouchstart="dodge()" onclick="dodge()">Нет</button>
+  </div>
+</div>
+<div class="card step" id="step7">
+  <div class="av" id="av2">🥰</div>
+  <h1 id="tFin">Ура! Люблю тебя! 🥰</h1>
+  <p>Это будет наше самое волшебное время вместе! 💕</p>
+  <button class="btn btn-sm" onclick="boom(70)">Ещё салют! 🎉</button>
+</div>
+<button class="btn btn-ghost" id="openBtn" onclick="openCreator()">Создать для другого человека ✨</button>
+<script>
+  let generatedUrl = "", photoData = "", pct = 0, sc = 1, nc = 0;
+  const phrases = ["Точно нет?", "Подумай еще 🥺", "Не нажимай!", "Ну пожалуйста ❤️", "Ошибка 404 😜"];
+  const q = new URLSearchParams(location.search);
+  if (q.has('th')) document.body.className = q.get('th');
+  if (q.has('to') || q.has('msg') || q.has('em') || q.has('img')) {
+    const n = q.get('to') || '', m = q.get('msg') || '', e = q.get('em') || '🥰', i = q.get('img') || '';
+    if (n) {
+      document.getElementById('tEnv').innerText = 'Для тебя, ' + n + '! Нажми ✨';
+      document.getElementById('tHello').innerText = 'Привет, ' + n + '! ❤️';
+      document.getElementById('tQuest').innerText = n + ', будешь моей валентинкой?';
+      document.getElementById('tFin').innerText = 'Ура! Люблю тебя, ' + n + '! 🥰';
+    }
+    if (m) document.getElementById('tMsg').innerText = m;
+    const av = i ? '<img src="' + i + '">' : e;
+    document.getElementById('av1').innerHTML = av;
+    document.getElementById('av2').innerHTML = av;
+  }
+  function loadPhoto(inp) {
+    const f = inp.files[0];
+    if (!f) return;
+    document.getElementById('fTxt').innerText = '⏳ Сжимаем фото...';
+    const r = new FileReader();
+    r.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const c = document.createElement('canvas');
+        c.width = 120; c.height = 120;
+        const m = Math.min(img.width, img.height);
+        c.getContext('2d').drawImage(img, (img.width-m)/2, (img.height-m)/2, m, m, 0, 0, 120, 120);
+        photoData = c.toDataURL('image/jpeg', 0.6);
+        document.getElementById('fTxt').innerText = '✅ Фото загружено!';
+      };
+      img.src = e.target.result;
+    };
+    r.readAsDataURL(f);
+  }
+  function openCreator() {
+    document.querySelectorAll('.step').forEach(function(s) { s.classList.remove('active'); });
+    document.getElementById('pbar').style.display = 'none';
+    document.getElementById('openBtn').style.display = 'none';
+    document.getElementById('creator').style.display = 'block';
+  }
+  function buildLink() {
+    const u = new URL(location.origin + location.pathname);
+    const n = document.getElementById('inName').value.trim();
+    const m = document.getElementById('inMsg').value.trim();
+    const e = document.getElementById('inEmoji').value;
+    const th = document.getElementById('inTheme').value;
+    if (n) u.searchParams.set('to', n);
+    if (m) u.searchParams.set('msg', m);
+    if (th) u.searchParams.set('th', th);
+    u.searchParams.set('em', e);
+    if (photoData) u.searchParams.set('img', photoData);
+    generatedUrl = u.toString();
+    document.getElementById('resBox').style.display = 'block';
+    document.getElementById('copyBtn').innerText = 'Скопировать ссылку 📋';
+  }
+  function copyOneClick() {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(generatedUrl);
+    } else {
+      const t = document.createElement('textarea');
+      t.value = generatedUrl;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand('copy');
+      t.remove();
+    }
+    document.getElementById('copyBtn').innerText = 'Ссылка скопирована! ✅';
+    setTimeout(function() { document.getElementById('copyBtn').innerText = 'Скопировать ссылку 📋'; }, 2500);
+  }
+  function shareLink() {
+    if (navigator.share) {
+      navigator.share({ title: 'Валентинка ❤️', text: 'У меня для тебя кое-что особенное ❤️', url: generatedUrl });
+    } else {
+      copyOneClick();
+    }
+  }
+  function go(num) {
+    document.querySelectorAll('.step').forEach(function(s) { s.classList.remove('active'); });
+    document.getElementById('step' + num).classList.add('active');
+    document.querySelectorAll('.dot').forEach(function(d, i) { d.classList.toggle('active', i < num); });
+    boom(15);
+  }
+  function charge() {
+    pct = Math.min(100, pct + 20);
+    document.getElementById('mFill').style.width = pct + '%';
+    document.getElementById('mTxt').innerText = 'Заряд: ' + pct + '% (Этап 4/7)';
+    boom(10);
+    if (pct >= 100) setTimeout(function() { go(5); }, 400);
+  }
+  function dodge() {
+    const nb = document.getElementById('noBtn'), yb = document.getElementById('yesBtn');
+    nb.style.transform = 'translate(' + ((Math.random()-0.5)*160) + 'px,' + ((Math.random()-0.5)*160) + 'px)';
+    nb.innerText = phrases[nc++ % phrases.length];
+    sc += 0.25;
+    yb.style.transform = 'scale(' + sc + ')';
+  }
+  function win() { go(7); boom(70); }
+  function boom(c) {
+    for (let i = 0; i < (c || 40); i++) {
+      const b = document.createElement('div');
+      b.className = 'burst';
+      b.innerText = ['❤️','💖','🎉','✨','💘'][Math.floor(Math.random()*5)];
+      b.style.left = '50vw'; b.style.top = '50vh';
+      b.style.setProperty('--tx', (Math.random()-0.5)*360 + 'px');
+      b.style.setProperty('--ty', (Math.random()-0.5)*360 + 'px');
+      document.body.appendChild(b);
+      setTimeout(function() { b.remove(); }, 1300);
+    }
+  }
+  setInterval(function() {
+    const p = document.createElement('div');
+    p.className = 'part';
+    p.innerText = ['❤️','💖','🌸','✨','🌹'][Math.floor(Math.random()*5)];
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.fontSize = (Math.random()*16 + 15) + 'px';
+    p.style.animationDuration = (Math.random()*2 + 2.5) + 's';
+    document.body.appendChild(p);
+    setTimeout(function() { p.remove(); }, 4500);
+  }, 240);
+</script>
+</body>
+</html>
